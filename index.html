@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Construcciones Pinturas y Acabados</title>
+<meta name="claude:search" content="Página web en español de Construcciones Pinturas y Acabados. Muestra servicios de obra, acabados, impermeabilización, herrería e instalaciones, proyectos destacados, una galería filtrable de trabajos y un formulario para pedir cotización. Diseño blanco, azul oscuro y amarillo con fotos de obra.">
+<meta name="description" content="Proyectos, construcción, remodelación y mantenimiento de edificaciones.">
+<style>
+@font-face{font-family:Jakarta;src:url(jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--navy:#1b2731;--oro:#fbb418;--azul:#0b74b0;--gris:#edf4f8;--texto:#585d63;--error:#a4161a;--w:min(1100px,100% - 40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:400 1.0625rem/1.55 Outfit,system-ui,sans-serif;color:var(--texto);background:#fff}
+h1,h2,h3,dt{font-family:Jakarta,system-ui,sans-serif;color:var(--navy);line-height:1.18;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.4vw,3.4rem);font-weight:800;color:var(--oro)}
+h2{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:800;margin-bottom:14px}
+h3{font-size:1.25rem;font-weight:700}
+img{display:block;max-width:100%}a{color:inherit}
+.w{width:var(--w);margin-inline:auto}section{padding-block:clamp(56px,7vw,92px)}
+:focus-visible{outline:3px solid #1463ff;outline-offset:3px}
+.btn{display:inline-block;font:500 1.05rem/1.2 Outfit,sans-serif;padding:14px 28px;background:var(--oro);color:var(--navy);border:1.5px solid var(--oro);border-radius:40px;text-decoration:none;cursor:pointer;box-shadow:0 6px 16px #1b273122}
+.btn.borde{box-shadow:none}
+.btn.borde{background:none;color:var(--navy)}
+.btn.borde:hover{background:var(--oro)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 #e8e8e6}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px}
+.logo img{height:46px;width:auto}
+nav{display:flex;gap:34px;align-items:center;color:var(--navy)}
+nav a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+nav a[aria-current]{font-weight:700;border-color:var(--oro)}
+header>.w>.btn{padding:11px 22px}
+#menu{display:none;background:none;border:1.5px solid var(--navy);border-radius:8px;color:var(--navy);font:500 1rem Outfit,sans-serif;padding:8px 14px}
+@media(max-width:860px){#menu{display:block}header>.w>.btn{display:none}nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;flex-direction:column;align-items:flex-start;padding:16px 20px 24px;gap:12px;box-shadow:0 12px 20px #0002}nav.abierto{display:flex}}
+
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.25fr 1fr;align-items:end;gap:30px}
+.hero .txt{align-self:center;padding-block:64px}
+.hero p{margin:18px 0 30px;max-width:44ch;font-size:1.15rem;color:#e4e7ea}
+.hero .acc{display:flex;flex-wrap:wrap;gap:16px}
+.hero .borde{color:#fff}.hero .borde:hover{color:var(--navy)}
+.hero img{justify-self:center;margin-top:28px;max-height:520px;width:auto}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero .txt{padding-block:48px 8px}.hero img{max-height:380px}}
+
+.bien{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.checks{list-style:none;margin:22px 0 28px;display:grid;gap:14px}
+.checks li{position:relative;padding-left:32px}
+.checks li::before{content:"✓";position:absolute;left:0;top:1px;width:21px;height:21px;border:2px solid var(--oro);border-radius:50%;font:700 12px/17px Outfit,sans-serif;text-align:center;color:var(--navy)}
+.checks b{color:var(--navy)}
+.forma{width:100%;max-width:430px;justify-self:end}
+@media(max-width:800px){.bien{grid-template-columns:1fr}.forma{justify-self:center}}
+
+#servicios{background:var(--gris)}
+.intro{max-width:52ch}
+.carril{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px)/3);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 2px 26px;scrollbar-width:none}
+@media(max-width:900px){.carril{grid-auto-columns:calc((100% - 22px)/2)}}
+@media(max-width:600px){.carril{grid-auto-columns:86%}}
+.serv,.comp{background:#fff;border-radius:16px;scroll-snap-align:start;min-width:0}
+.serv{padding:24px;display:flex;flex-direction:column;box-shadow:0 2px 8px #1b27310f;transition:box-shadow .2s}
+.serv:hover,.serv:focus-within{box-shadow:0 14px 30px #1b273126}
+.serv svg{width:42px;height:42px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linejoin:round;margin-bottom:14px}
+.serv p{margin:8px 0 12px}
+.serv ul{padding-left:18px;margin-bottom:22px;font-size:.98rem}
+.serv .btn{margin-top:auto;text-align:center}
+.flechas{display:flex;gap:16px;justify-content:center}
+.flechas button{width:56px;height:38px;border:0;border-radius:14px;background:var(--oro);color:var(--navy);font-size:1.2rem;cursor:pointer}
+.flechas button:disabled{opacity:.35;cursor:default}
+
+.lado{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,48px);align-items:start}
+.lado>div{min-width:0}
+.lado .carril{grid-auto-columns:calc((100% - 22px)/2);padding-top:4px}
+.comp{padding:26px 22px;box-shadow:0 8px 24px #1b27311a}
+.comp dt{font-size:1.2rem;font-weight:700;border-bottom:4px solid var(--oro);padding-bottom:10px;margin-bottom:12px}
+@media(max-width:800px){.lado{grid-template-columns:1fr}}
+@media(max-width:500px){.lado .carril{grid-auto-columns:88%}}
+.foto-equipo{margin-top:24px;border-radius:16px;width:100%;aspect-ratio:16/10;object-fit:cover}
+
+.cab{display:flex;justify-content:space-between;align-items:start;gap:20px;flex-wrap:wrap}
+.mosaico{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto;gap:24px;margin-top:28px}
+.dest{margin:0;border-radius:14px;overflow:hidden;background:var(--gris);display:flex;flex-direction:column}
+.dest:first-child{grid-row:span 2}
+.dest img{width:100%;flex:1;min-height:170px;height:0;object-fit:cover}
+.dest figcaption{padding:14px 18px}
+.dest span{display:block;font-size:.95rem}
+@media(max-width:760px){.mosaico{grid-template-columns:1fr}.dest:first-child{grid-row:auto}.dest img{flex:none;height:220px}}
+#todas{padding-top:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{font:500 1rem Outfit,sans-serif;padding:8px 16px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:8px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);color:var(--oro)}
+#cuenta{margin-bottom:16px;font-size:.95rem}
+.gal{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:24px}
+.shot{display:block;width:100%;border:0;background:var(--navy);position:relative;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden;border-radius:12px}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot span{position:absolute;inset:auto 0 0;background:#1b2731e0;color:#fff;text-align:left;padding:8px 12px;font:400 .92rem/1.3 Outfit,sans-serif}
+dialog{border:0;border-radius:14px;background:var(--navy);color:#fff;width:min(960px,94vw);max-height:94vh;margin:auto;padding:16px}
+dialog::backdrop{background:#000c}
+dialog img{width:100%;max-height:68vh;object-fit:contain}
+dialog p{padding:10px 0}
+dialog .ctrl{display:flex;gap:8px;flex-wrap:wrap}
+dialog .ctrl button{font:500 1rem Outfit,sans-serif;padding:9px 16px;background:none;color:#fff;border:1.5px solid #fff;border-radius:8px;cursor:pointer}
+dialog .ctrl button:last-child{margin-left:auto;background:var(--oro);color:var(--navy);border-color:var(--oro)}
+
+#contacto{background:var(--navy);color:#e4e7ea}
+#contacto h2{color:var(--oro)}
+.cont{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px)}
+@media(max-width:800px){.cont{grid-template-columns:1fr}}
+form{background:#fff;color:var(--navy);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+label{font-weight:600;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;font:400 1rem Outfit,sans-serif;padding:12px;border:1.5px solid #8a9096;border-radius:8px;background:#fff;color:var(--navy)}
+[aria-invalid=true]{border-color:var(--error)}
+.err{color:var(--error);font-size:.92rem;margin-top:4px}
+.ayuda{font-size:.92rem;color:var(--texto);margin-top:4px}
+form .btn{justify-self:start}
+#estado:empty{display:none}
+#estado{background:var(--gris);padding:14px;border-radius:8px}
+#estado .btn{margin-top:10px}
+footer{background:var(--gris);text-align:center;padding:44px 0 28px;color:var(--navy)}
+footer img{height:44px;margin:0 auto 18px}
+footer div.pie{display:flex;position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;background:none;box-shadow:none;padding:0;gap:26px;margin-bottom:18px}
+
+.hero{position:relative;background:linear-gradient(#0b74b0,#8cc8e6);color:var(--texto);min-height:600px;display:flex;align-items:center}
+.hero .fondo{position:absolute;top:0;right:0;width:64%;height:100%;object-fit:cover;object-position:50% 22%;margin:0;max-height:none}
+.hero .ola{position:absolute;inset:0 auto 0 0;width:58%;height:100%}
+.hero .base{position:absolute;left:0;bottom:-1px;width:56%;height:120px}
+.hero .w{position:relative;display:block;padding-block:64px 130px}
+.hero .txt{max-width:470px;padding:0}
+.hero h1{color:var(--navy)}
+.hero p{color:var(--texto)}
+.hero .borde,.hero .borde:hover{color:var(--navy)}
+@media(max-width:860px){.hero{display:block;background:#fff}.hero .fondo{position:static;width:100%;height:380px}.hero .ola,.hero .base{display:none}.hero .w{padding-block:40px}}
+
+.pilares{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;text-align:center;margin:36px 0 20px}
+.redondo{width:64px;height:64px;border-radius:50%;background:var(--oro);display:grid;place-items:center;margin:0 auto 14px}
+.redondo svg,.serv .redondo svg{width:34px;height:34px;margin:0;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linejoin:round}
+.serv{padding:12px 12px 20px}
+.serv .foto{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:14px}
+.serv h3,.serv p,.serv ul{margin-inline:8px}.serv ul{padding-left:18px}
+.serv .btn{align-self:start;margin-left:8px;background:var(--oro);border-color:var(--oro);padding:10px 22px;font-size:1rem}
+
+.lado{align-items:center}
+.pasos{background:#fff;border-radius:18px;box-shadow:0 12px 34px #1b27311c;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:30px;list-style:none;counter-reset:n}
+.pasos li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:14px;align-content:start}
+.pasos li::before{content:counter(n);width:48px;height:48px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font:700 1.2rem Jakarta,sans-serif}
+.pasos h3{font-size:1.1rem;margin-bottom:4px}
+@media(max-width:560px){.pasos{grid-template-columns:1fr;padding:24px}}
+#compromiso{background:var(--gris)}#servicios{background:#fff}
+.serv{box-shadow:0 8px 24px #1b273118}
+<style>
+.logo img{height:74px;width:auto}
+footer img{height:80px}
+.datos{list-style:none;margin-top:24px;display:grid;gap:14px}
+.datos b{display:block;color:var(--oro);font-weight:600}
+.datos a{display:inline-block;margin-right:22px;font-size:1.3rem;color:#fff;text-underline-offset:4px}
+.trampa{position:absolute;left:-9999px}
+footer p a{display:inline-block;margin:0 8px}
+@media(max-width:500px){.logo img{height:58px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="#inicio"><img src="img/logo.png" alt="CPA, Construcciones Pinturas y Acabados. Ir al inicio"></a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav id="nav"><a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#compromiso">Compromiso</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn" href="#contacto">Pedir cotización</a>
+</div></header>
+<main>
+<div class="hero" id="inicio">
+  <img class="fondo" src="img/portada.jpg" alt="Trabajador con casco y chaleco demoliendo concreto en una azotea">
+  <svg class="ola" viewBox="0 0 580 600" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 0H390C360 120 470 180 540 250C620 340 540 480 420 600H0Z"/></svg>
+  <svg class="base" viewBox="0 0 560 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#fbb418" d="M0 40C90 110 180 0 300 40C400 74 450 118 560 120H0Z"/></svg>
+  <div class="w"><div class="txt">
+    <h1>Construimos y damos mantenimiento a tus edificaciones</h1>
+    <p>Proyectos, obra, remodelación y acabados con personal profesional y técnico.</p>
+    <div class="acc"><a class="btn" href="#contacto">Pedir cotización</a><a class="btn borde" href="#servicios">Ver servicios</a></div>
+  </div></div>
+</div>
+
+<section id="nosotros"><div class="w bien">
+  <div>
+    <h2>Soluciones de construcción y acabados</h2>
+    <p>Coordinamos, ejecutamos y gestionamos acciones que conservan el valor, la seguridad, la función, la imagen, el confort y la higiene de tu inmueble.</p>
+    <ul class="checks">
+      <li><b>Misión:</b> ejecutar soluciones técnicas viables que generen confiabilidad, rentabilidad y satisfacción a los requisitos de cada cliente.</li>
+      <li><b>Visión:</b> ser un grupo de crecimiento integral y continuo, sustentado en los resultados y la confianza de los clientes.</li>
+      <li><b>Alcance:</b> proyectos, construcción de obra, remodelación y mantenimiento preventivo y correctivo.</li>
+      <li><b>Valores:</b> honradez, confianza, compromiso, respeto, relaciones y trabajo en equipo.</li>
+    </ul>
+    <a class="btn" href="#proyectos">Ver proyectos</a>
+  </div>
+  <svg class="forma" viewBox="0 0 354 366" role="img" aria-label="Instalación de muros de tablaroca">
+    <clipPath id="r"><rect width="354" height="366" rx="44"/></clipPath>
+    <g clip-path="url(#r)"><image href="img/s5_09.jpg" width="354" height="366" preserveAspectRatio="xMidYMid slice"/></g>
+    <g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><path d="M-10 193H112a35 35 0 010 70H-10"/><path d="M364 291H222a42 42 0 00-32 70v20"/></g>
+  </svg>
+</div></section>
+
+<section id="servicios"><div class="w">
+  <h2>Nuestros servicios</h2>
+  <p class="intro">Obra nueva, remodelación y mantenimiento de tu inmueble con un solo equipo.</p>
+  <div class="pilares"><div><span class="redondo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V8h24v26M4 34h32M14 14h4M22 14h4M14 21h4M22 21h4M17 34v-6h6v6"/></svg></span><h3>Proyectos y obra</h3><p>Planeación y construcción de tu proyecto.</p></div><div><span class="redondo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33l16-16M23 17a8 8 0 0010-10l-6 5-4-4 5-5a8 8 0 00-10 10"/></svg></span><h3>Mantenimiento</h3><p>Programas preventivos y correctivos.</p></div><div><span class="redondo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 8h22v9H7zM29 12h5v11H20v5M18 28h4v8h-4z"/></svg></span><h3>Remodelación</h3><p>Espacios renovados y funcionales.</p></div></div>
+  <div class="carril" id="c-serv" tabindex="0" aria-label="Servicios"><article class="serv"><img class="foto" src="img/s7_23.jpg" alt="" loading="lazy"><h3>Proyectos y obra civil</h3><p>Planeamos y ejecutamos la obra de principio a fin.</p><ul><li>Proyectos y construcción</li><li>Concretos</li><li>Terracerías</li></ul><a class="btn borde" href="#proyectos" data-ver="construccion">Ver trabajos</a></article><article class="serv"><img class="foto" src="img/s5_09.jpg" alt="" loading="lazy"><h3>Acabados y remodelación</h3><p>Espacios renovados, limpios y funcionales.</p><ul><li>Plafones y muros de tablaroca y Durock</li><li>Pintura en general</li><li>Remodelación de baños</li></ul><a class="btn borde" href="#proyectos" data-ver="acabados">Ver trabajos</a></article><article class="serv"><img class="foto" src="img/s7_17.jpg" alt="" loading="lazy"><h3>Impermeabilización</h3><p>Protegemos tu edificación desde arriba.</p><ul><li>Techumbres</li><li>Canalones</li><li>Losas de azotea</li></ul><a class="btn borde" href="#proyectos" data-ver="impermeabilizacion">Ver trabajos</a></article><article class="serv"><img class="foto" src="img/s8_27.jpg" alt="" loading="lazy"><h3>Herrería y estructuras metálicas</h3><p>Protección perimetral y estructuras a la medida.</p><ul><li>Protecciones, puertas y portones</li><li>Euro-rejas, mallas ciclónicas y malla sombra</li><li>Barandales, rejillas y tapas metálicas</li><li>Armado de racks y lámina en techumbres</li></ul><a class="btn borde" href="#proyectos" data-ver="herreria">Ver trabajos</a></article><article class="serv"><img class="foto" src="img/s8_32.jpg" alt="" loading="lazy"><h3>Instalaciones</h3><p>Lo que hace que el edificio funcione.</p><ul><li>Eléctricas e iluminación</li><li>Sanitarias e hidrosanitarias</li><li>Aire acondicionado</li></ul><a class="btn borde" href="#proyectos" data-ver="instalaciones">Ver trabajos</a></article></div>
+  <div class="flechas" data-para="c-serv"><button type="button" data-d="-1" aria-label="Servicios anteriores">←</button><button type="button" data-d="1" aria-label="Más servicios">→</button></div>
+</div></section>
+
+<section id="compromiso"><div class="w lado">
+  <div>
+    <h2>Nuestro compromiso en cada obra</h2>
+    <p>Cuatro cosas que cuidamos en todos los trabajos.</p>
+    <img class="foto-equipo" src="img/seguridad.jpg" alt="Cuadrilla con casco reunida antes de iniciar labores" loading="lazy">
+  </div>
+  <ol class="pasos"><li><div><h3>Seguridad</h3><p>La gente es lo más importante. Todo trabajo cumple con las normas de seguridad aplicables.</p></div></li><li><div><h3>Calidad</h3><p>Cumplimos tus especificaciones y las normas de construcción y mantenimiento.</p></div></li><li><div><h3>Medio ambiente</h3><p>Respetamos las normas ambientales vigentes en cada proceso.</p></div></li><li><div><h3>Costo</h3><p>Aprovechamos al máximo los recursos económicos, materiales y humanos.</p></div></li></ol>
+</div></section>
+
+<section id="proyectos"><div class="w">
+  <div class="cab">
+    <div><h2>Proyectos realizados</h2><p class="intro">Trabajos de obra, acabados, herrería e instalaciones.</p></div>
+    <button class="btn" type="button" id="ver" aria-expanded="false" aria-controls="todas">Ver todos</button>
+  </div>
+  <div class="mosaico"><figure class="dest"><img src="img/s8_27.jpg" alt="Euro-reja perimetral" loading="lazy"><figcaption><h3>Euro-reja perimetral</h3><span>Protección de área operativa.</span></figcaption></figure><figure class="dest"><img src="img/s7_17.jpg" alt="Impermeabilización" loading="lazy"><figcaption><h3>Impermeabilización</h3><span>Losa de azotea.</span></figcaption></figure><figure class="dest"><img src="img/s5_09.jpg" alt="Muros de tablaroca" loading="lazy"><figcaption><h3>Muros de tablaroca</h3><span>Instalación en interiores.</span></figcaption></figure></div>
+  <div id="todas" hidden>
+    <div class="chips" role="group" aria-label="Filtrar trabajos"><button type="button" class="chip" aria-pressed="true" data-f="todo">Todos</button><button type="button" class="chip" aria-pressed="false" data-f="construccion">Obra civil</button><button type="button" class="chip" aria-pressed="false" data-f="acabados">Acabados</button><button type="button" class="chip" aria-pressed="false" data-f="impermeabilizacion">Impermeabilización</button><button type="button" class="chip" aria-pressed="false" data-f="herreria">Herrería y estructuras</button><button type="button" class="chip" aria-pressed="false" data-f="instalaciones">Instalaciones</button></div>
+    <p id="cuenta" aria-live="polite"></p>
+    <ul class="gal">
+<li data-c="herreria"><button class="shot" type="button" data-i="0"><img src="img/s8_27.jpg" width="1600" height="1204" loading="lazy" alt="Euro-reja perimetral en área operativa"><span>Euro-reja perimetral en área operativa</span></button></li>
+<li data-c="acabados"><button class="shot" type="button" data-i="1"><img src="img/s5_09.jpg" width="1600" height="1200" loading="lazy" alt="Instalación de muros de tablaroca"><span>Instalación de muros de tablaroca</span></button></li>
+<li data-c="construccion"><button class="shot" type="button" data-i="2"><img src="img/s7_23.jpg" width="324" height="244" loading="lazy" alt="Colado de losa de concreto"><span>Colado de losa de concreto</span></button></li>
+<li data-c="impermeabilizacion"><button class="shot" type="button" data-i="3"><img src="img/s7_17.jpg" width="514" height="385" loading="lazy" alt="Impermeabilización de losa de azotea"><span>Impermeabilización de losa de azotea</span></button></li>
+<li data-c="instalaciones"><button class="shot" type="button" data-i="4"><img src="img/s8_32.jpg" width="686" height="514" loading="lazy" alt="Colocación de iluminación exterior"><span>Colocación de iluminación exterior</span></button></li>
+<li data-c="acabados"><button class="shot" type="button" data-i="5"><img src="img/s6_12.jpg" width="1600" height="1200" loading="lazy" alt="Remodelación de área de lavabos"><span>Remodelación de área de lavabos</span></button></li>
+<li data-c="construccion"><button class="shot" type="button" data-i="6"><img src="img/s5_07.jpg" width="343" height="456" loading="lazy" alt="Trabajo en altura con plataforma articulada"><span>Trabajo en altura con plataforma articulada</span></button></li>
+<li data-c="herreria"><button class="shot" type="button" data-i="7"><img src="img/s9_44.jpg" width="474" height="630" loading="lazy" alt="Rejillas metálicas en patio de maniobras"><span>Rejillas metálicas en patio de maniobras</span></button></li>
+<li data-c="acabados"><button class="shot" type="button" data-i="8"><img src="img/s6_13.jpg" width="1200" height="1600" loading="lazy" alt="Baños remodelados"><span>Baños remodelados</span></button></li>
+<li data-c="construccion"><button class="shot" type="button" data-i="9"><img src="img/s7_20.jpg" width="315" height="421" loading="lazy" alt="Tendido de tubería y registros"><span>Tendido de tubería y registros</span></button></li>
+<li data-c="impermeabilizacion"><button class="shot" type="button" data-i="10"><img src="img/s7_21.jpg" width="308" height="548" loading="lazy" alt="Impermeabilización de canalón"><span>Impermeabilización de canalón</span></button></li>
+<li data-c="herreria"><button class="shot" type="button" data-i="11"><img src="img/s9_40.jpg" width="545" height="409" loading="lazy" alt="Portón corredizo"><span>Portón corredizo</span></button></li>
+<li data-c="instalaciones"><button class="shot" type="button" data-i="12"><img src="img/s9_33.jpg" width="316" height="237" loading="lazy" alt="Iluminación interior"><span>Iluminación interior</span></button></li>
+<li data-c="acabados"><button class="shot" type="button" data-i="13"><img src="img/s5_05.jpg" width="468" height="235" loading="lazy" alt="Plafones en proceso"><span>Plafones en proceso</span></button></li>
+<li data-c="construccion"><button class="shot" type="button" data-i="14"><img src="img/s7_18.jpg" width="187" height="205" loading="lazy" alt="Armado y colado para canal"><span>Armado y colado para canal</span></button></li>
+<li data-c="herreria"><button class="shot" type="button" data-i="15"><img src="img/s9_43.jpg" width="302" height="433" loading="lazy" alt="Trabajo en techumbre de lámina"><span>Trabajo en techumbre de lámina</span></button></li>
+<li data-c="instalaciones"><button class="shot" type="button" data-i="16"><img src="img/s9_34.jpg" width="490" height="414" loading="lazy" alt="Aire acondicionado instalado"><span>Aire acondicionado instalado</span></button></li>
+<li data-c="herreria"><button class="shot" type="button" data-i="17"><img src="img/s8_28.jpg" width="1204" height="1600" loading="lazy" alt="Cerca sobre muro de concreto"><span>Cerca sobre muro de concreto</span></button></li>
+<li data-c="impermeabilizacion"><button class="shot" type="button" data-i="18"><img src="img/s7_15.jpg" width="224" height="223" loading="lazy" alt="Tratamiento de techumbre"><span>Tratamiento de techumbre</span></button></li>
+<li data-c="acabados"><button class="shot" type="button" data-i="19"><img src="img/s5_06.jpg" width="550" height="441" loading="lazy" alt="Muros y plafón terminados"><span>Muros y plafón terminados</span></button></li>
+<li data-c="construccion"><button class="shot" type="button" data-i="20"><img src="img/s7_24.jpg" width="186" height="205" loading="lazy" alt="Tubería junto a cauce"><span>Tubería junto a cauce</span></button></li>
+<li data-c="herreria"><button class="shot" type="button" data-i="21"><img src="img/s9_41.jpg" width="227" height="303" loading="lazy" alt="Tapas metálicas"><span>Tapas metálicas</span></button></li>
+<li data-c="herreria"><button class="shot" type="button" data-i="22"><img src="img/s9_37.jpg" width="372" height="279" loading="lazy" alt="Barandal de protección"><span>Barandal de protección</span></button></li>
+<li data-c="acabados"><button class="shot" type="button" data-i="23"><img src="img/s5_10.jpg" width="357" height="277" loading="lazy" alt="Pintura en área de proceso"><span>Pintura en área de proceso</span></button></li>
+<li data-c="construccion"><button class="shot" type="button" data-i="24"><img src="img/s8_29.jpg" width="302" height="400" loading="lazy" alt="Reparación de base de columna"><span>Reparación de base de columna</span></button></li>
+<li data-c="herreria"><button class="shot" type="button" data-i="25"><img src="img/s9_39.jpg" width="434" height="325" loading="lazy" alt="Puertas de herrería"><span>Puertas de herrería</span></button></li>
+<li data-c="acabados"><button class="shot" type="button" data-i="26"><img src="img/s6_14.jpg" width="330" height="247" loading="lazy" alt="Mamparas y mingitorios"><span>Mamparas y mingitorios</span></button></li>
+<li data-c="herreria"><button class="shot" type="button" data-i="27"><img src="img/s9_36.jpg" width="388" height="291" loading="lazy" alt="Malla con cubierta de sombra"><span>Malla con cubierta de sombra</span></button></li>
+<li data-c="construccion"><button class="shot" type="button" data-i="28"><img src="img/s7_25.jpg" width="480" height="638" loading="lazy" alt="Cuarto de servicio terminado"><span>Cuarto de servicio terminado</span></button></li>
+<li data-c="herreria"><button class="shot" type="button" data-i="29"><img src="img/s9_42.jpg" width="445" height="258" loading="lazy" alt="Malla perimetral"><span>Malla perimetral</span></button></li>
+<li data-c="herreria"><button class="shot" type="button" data-i="30"><img src="img/s8_31.jpg" width="297" height="395" loading="lazy" alt="Protección metálica de columna"><span>Protección metálica de columna</span></button></li>
+<li data-c="herreria"><button class="shot" type="button" data-i="31"><img src="img/s7_26.jpg" width="498" height="280" loading="lazy" alt="Área delimitada con euro-reja"><span>Área delimitada con euro-reja</span></button></li>
+    </ul>
+    <button class="btn borde" id="mas" type="button">Ver más fotos</button>
+  </div>
+</div></section>
+<dialog id="visor" aria-label="Foto ampliada">
+  <img id="vimg" alt=""><p id="vtxt"></p>
+  <div class="ctrl"><button type="button" id="ant">Anterior</button><button type="button" id="sig">Siguiente</button><button type="button" id="cerrar">Cerrar</button></div>
+</dialog>
+<section id="contacto"><div class="w cont">
+  <div>
+    <h2>Cuéntanos qué necesitas</h2>
+    <p>Describe el trabajo y envíanos tu solicitud, o llámanos.</p>
+    <ul class="datos">
+      <li><b>Teléfonos</b><a href="tel:+527445864381">744 586 4381</a> <a href="tel:+527444538474">744 453 8474</a></li>
+      <li><b>Correo</b>construccionespinturasyacabados@hotmail.com</li>
+      <li><b>Ubicación</b>Acapulco de Juárez</li>
+    </ul>
+  </div>
+  <form id="f" novalidate>
+    <div><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" required><p class="err" id="e-nombre" hidden>Escribe tu nombre.</p></div>
+    <div><label for="medio">Teléfono o correo</label><input id="medio" required><p class="ayuda">Para responderte. Ejemplo: 10 dígitos o nombre@correo.com</p><p class="err" id="e-medio" hidden>Escribe un teléfono de 10 dígitos o un correo como nombre@correo.com.</p></div>
+    <div><label for="servicio">Servicio</label><select id="servicio"><option>Proyectos y obra civil</option><option>Acabados y remodelación</option><option>Impermeabilización</option><option>Herrería y estructuras metálicas</option><option>Instalaciones</option><option>Mantenimiento preventivo o correctivo</option><option>Otro</option></select></div>
+    <div><label for="msg">¿Qué trabajo necesitas?</label><textarea id="msg" rows="4" required></textarea><p class="ayuda">Ubicación, medidas aproximadas y estado actual.</p><p class="err" id="e-msg" hidden>Describe brevemente el trabajo.</p></div>
+    <input class="trampa" id="_honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">Enviar mensaje</button>
+    <p class="ayuda">Usamos tus datos solo para responderte. El envío se procesa con FormSubmit.</p>
+    <div id="estado" role="status"></div>
+  </form>
+</div></section>
+</main>
+<footer><div class="w"><img src="img/logo.png" alt=""><div class="pie"><a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#compromiso">Compromiso</a><a href="#contacto">Contacto</a></div><p>Acapulco de Juárez</p><p><a href="tel:+527445864381">744 586 4381</a> <a href="tel:+527444538474">744 453 8474</a></p></div></footer>
+
+<script>
+const CORREO='construccionespinturasyacabados@hotmail.com';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+const nav=$('#nav'),menu=$('#menu');
+const abre=v=>{nav.classList.toggle('abierto',v);menu.setAttribute('aria-expanded',v);menu.textContent=v?'Cerrar':'Menú'};
+menu.onclick=()=>abre(!nav.classList.contains('abierto'));
+nav.onclick=e=>{if(e.target.closest('a'))abre(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a:not(.btn)').forEach(a=>a.getAttribute('href')==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-40% 0px -55% 0px'});
+$$('#inicio,main section').forEach(s=>obs.observe(s));
+
+let filtro='todo',limite=8;
+const items=$$('.gal li');
+const lista=()=>items.filter(li=>filtro==='todo'||li.dataset.c===filtro);
+function pinta(){
+  const l=lista();items.forEach(li=>li.hidden=true);l.slice(0,limite).forEach(li=>li.hidden=false);
+  $('#cuenta').textContent=`Mostrando ${Math.min(limite,l.length)} de ${l.length} fotos`;
+  $('#mas').hidden=limite>=l.length;
+  $$('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===filtro));
+}
+const filtra=f=>{filtro=f;limite=8;pinta()};
+$$('.chip').forEach(c=>c.onclick=()=>filtra(c.dataset.f));
+const abreTodas=v=>{$('#todas').hidden=!v;$('#ver').setAttribute('aria-expanded',v);$('#ver').textContent=v?'Ocultar galería':'Ver todos'};
+$('#ver').onclick=()=>abreTodas($('#todas').hidden);
+$$('[data-ver]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();abreTodas(true);filtra(a.dataset.ver);$('#todas').scrollIntoView()}));
+$$('.flechas').forEach(f=>{const c=$('#'+f.dataset.para),[a,b]=f.children;
+  const estado=()=>{a.disabled=c.scrollLeft<5;b.disabled=c.scrollLeft>c.scrollWidth-c.clientWidth-5;f.hidden=c.scrollWidth<=c.clientWidth+5};
+  [a,b].forEach(x=>x.onclick=()=>c.scrollBy({left:x.dataset.d*(c.firstElementChild.offsetWidth+22)}));
+  c.style.scrollBehavior=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+  c.addEventListener('scroll',estado);addEventListener('resize',estado);estado()});
+$('#mas').onclick=()=>{limite+=8;pinta()};
+pinta();
+
+const visor=$('#visor');let pos=0;
+function muestra(i){const l=lista();pos=(i+l.length)%l.length;const im=l[pos].querySelector('img');$('#vimg').src=im.src;$('#vimg').alt=im.alt;$('#vtxt').textContent=`${im.alt} (${pos+1} de ${l.length})`}
+$$('.shot').forEach(b=>b.onclick=()=>{muestra(lista().indexOf(b.parentElement));visor.showModal()});
+$('#ant').onclick=()=>muestra(pos-1);$('#sig').onclick=()=>muestra(pos+1);$('#cerrar').onclick=()=>visor.close();
+visor.onclick=e=>{if(e.target===visor)visor.close()};
+visor.onkeydown=e=>{if(e.key==='ArrowLeft')muestra(pos-1);if(e.key==='ArrowRight')muestra(pos+1)};
+
+const campos=['nombre','medio','msg'];
+const valido={nombre:v=>v.length>1,medio:v=>/^\S+@\S+\.\S+$/.test(v)||v.replace(/\D/g,'').length>=10,msg:v=>v.length>4};
+function revisa(id){const el=$('#'+id),ok=valido[id](el.value.trim());el.setAttribute('aria-invalid',!ok);$('#e-'+id).hidden=ok;return ok}
+campos.forEach(id=>{const el=$('#'+id);el.onblur=()=>el.value&&revisa(id);el.oninput=()=>el.getAttribute('aria-invalid')==='true'&&revisa(id)});
+$('#f').onsubmit=async e=>{
+  e.preventDefault();
+  const mal=campos.filter(id=>!revisa(id));if(mal.length){$('#'+mal[0]).focus();return}
+  const nombre=$('#nombre').value.trim(),medio=$('#medio').value.trim(),servicio=$('#servicio').value,msg=$('#msg').value.trim();
+  const boton=$('#f [type=submit]'),est=$('#estado');
+  boton.disabled=true;boton.textContent='Enviando…';est.textContent='';
+  const datos={_subject:'Solicitud de cotización: '+servicio,_template:'table',_honey:$('#_honey').value,
+    Nombre:nombre,Contacto:medio,Servicio:servicio,Mensaje:msg};
+  if(medio.includes('@'))datos.email=medio;
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+CORREO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(datos),signal:AbortSignal.timeout(15000)});
+    const j=await r.json();
+    if(!r.ok||String(j.success)!=='true')throw new Error();
+    $('#f').reset();campos.forEach(id=>$('#'+id).removeAttribute('aria-invalid'));
+    est.textContent='Mensaje enviado. Te contactaremos con los datos que dejaste.';
+  }catch{
+    est.textContent='No se pudo enviar. Lo que escribiste sigue aquí: intenta de nuevo, llámanos o ';
+    const a=document.createElement('a');a.textContent='envíalo desde tu correo';
+    a.href=`mailto:${CORREO}?subject=Cotizaci%C3%B3n&body=${encodeURIComponent(`Soy ${nombre}.\nServicio: ${servicio}\n${msg}\nContacto: ${medio}`)}`;
+    est.append(a,'.');
+  }
+  boton.disabled=false;boton.textContent='Enviar mensaje';
+};
+const hot=window.claude?.hot,todos=[...campos,'servicio'];
+hot?.snapshot(()=>Object.fromEntries(todos.map(i=>[i,$('#'+i).value])));
+const vuelve=d=>todos.forEach(i=>{if(d?.[i])$('#'+i).value=d[i]});
+hot?.ready?hot.ready(vuelve):vuelve(hot?.data);
+</script>
+</body>
+</html>
